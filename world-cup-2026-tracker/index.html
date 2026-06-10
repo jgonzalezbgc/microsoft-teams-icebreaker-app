@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup 2026 Tracker — Pacific Time</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>⚽ World Cup 2026 Tracker</h1>
+      <p class="subtitle">All kickoff times shown in Pacific Daylight Time (PDT)</p>
+    </div>
+    <div class="header-controls">
+      <button id="notify-btn" class="btn" type="button">🔔 Enable notifications</button>
+      <button id="refresh-btn" class="btn" type="button">↻ Refresh now</button>
+      <button id="settings-btn" class="btn btn-ghost" type="button">⚙ Settings</button>
+    </div>
+  </header>
+
+  <!-- Banner: next match involving a watched team -->
+  <section id="next-watched" class="next-watched hidden" aria-live="polite"></section>
+
+  <!-- Status / data-source feedback -->
+  <div id="status-bar" class="status-bar" role="status" aria-live="polite"></div>
+
+  <!-- Filters -->
+  <nav class="filters">
+    <label class="switch">
+      <input type="checkbox" id="watched-only" />
+      <span>Show watched teams only</span>
+    </label>
+    <span class="watched-legend" id="watched-legend"></span>
+  </nav>
+
+  <!-- Schedule renders here, grouped by PDT date -->
+  <main id="schedule" class="schedule"></main>
+
+  <footer class="app-footer">
+    <span id="last-updated">Not yet updated</span>
+    <span class="sep">•</span>
+    <span id="data-source-label"></span>
+  </footer>
+
+  <!-- Settings dialog -->
+  <dialog id="settings-dialog">
+    <form method="dialog" class="settings-form">
+      <h2>Settings</h2>
+
+      <label>Watched teams (comma-separated)
+        <input type="text" id="set-watched" />
+      </label>
+
+      <label>Auto-refresh interval (seconds)
+        <input type="number" id="set-interval" min="15" step="5" />
+      </label>
+
+      <fieldset>
+        <legend>Data source (TheSportsDB)</legend>
+        <label>API key (free tier = <code>3</code>)
+          <input type="text" id="set-apikey" />
+        </label>
+        <label>League ID (FIFA World Cup = <code>4429</code>)
+          <input type="text" id="set-league" />
+        </label>
+        <label>Season
+          <input type="text" id="set-season" />
+        </label>
+        <p class="hint">If no matches load, the league ID or season may differ on the
+          data provider — adjust them here. Scores update as the provider publishes them.</p>
+      </fieldset>
+
+      <div class="settings-actions">
+        <button value="cancel" class="btn btn-ghost" type="submit">Cancel</button>
+        <button id="settings-save" value="save" class="btn" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
